@@ -102,7 +102,7 @@
   </header>
 
   <h1 id="top">Privacy Policy for RESAVO</h1>
-  <div class="stand">Last updated: September 25, 2026</div>
+  <div class="stand">Last updated: October 31, 2026</div>
   <p class="lede">This privacy policy applies to the <strong>RESAVO</strong> app (iOS and Android) and explains which personal data we process, for what purpose, on what legal basis, and what rights you have. It applies equally to both app stores.</p>
 
   <div class="toc">
@@ -136,7 +136,7 @@
 
   <section id="s2">
     <h2><span class="num">2</span>What the app does</h2>
-    <p>RESAVO helps you catalog items, estimate their resale value, and create listing copy for selling platforms. RESAVO is a paid service: the app can only be used with an active Pro subscription, and an account is required for that — without an account and a subscription, there is no access to the app's features.</p>
+    <p>RESAVO helps you catalog items, estimate their resale value, and create listing copy for selling platforms. Your first scan is free. After that, you use the AI features with <strong>tokens</strong>, which you buy as one-time in-app purchases (no subscription). An account is optional: it backs up your data and tokens and syncs them across your devices.</p>
   </section>
 
   <section id="s3">
@@ -148,7 +148,7 @@
       <li>Details about the item (name, brand, model, category, condition, price estimate, score, status such as "listed" or "sold", sale price and date, chosen platform)</li>
       <li>Listing copy you edit (title, description)</li>
     </ul>
-    <p>Because an account is required to use the app, this data is always also stored in our cloud (see 3.3).</p>
+    <p>Without an account, this data stays on your device. If you are signed in, it is also stored in our cloud (see 3.3).</p>
 
     <h3>3.2 Processing by artificial intelligence</h3>
     <p>To let the app recognize items, estimate their value, and write listing copy, we send your <strong>photos and the details about the item</strong> to an AI service (see Section 5). This happens <strong>only after your explicit consent</strong>, which the app asks for before the first scan. Without consent, no scan takes place.</p>
@@ -156,7 +156,7 @@
     <p>The results (recognition, valuation, texts) are automatically generated suggestions. They have no legal effect on you. You decide for yourself whether to use them.</p>
 
     <h3>3.3 Account and synchronization</h3>
-    <p>An account is required to use the app (see Section 2). When you register, we process:</p>
+    <p>An account is optional (see Section 2). If you register, we process:</p>
     <ul>
       <li>your email address and, if you sign in via Google or Apple, the name and identifier of that sign-in service</li>
       <li>the time of registration</li>
@@ -173,11 +173,12 @@
     <p>So that we can fix bugs, the app sends a technical report to <strong>Sentry</strong> on crashes and errors: error message, program flow (stack trace), app version, operating system and device model, as well as the steps immediately before the error (e.g. "request to the AI service failed", without content). These reports contain <strong>no photos, no text from your listings, no email address, and no account identifier</strong>. We do not enable screen recording or session replay, and we do not measure usage performance.</p>
 
     <h3>3.5c Product analytics (optional, only with your consent)</h3>
-    <p>With your explicit consent (<em>Profile → Privacy → "Usage analytics"</em>), we use <strong>PostHog</strong> for simple product analytics: which screens are visited (names only, no content), as well as events around the Pro subscription (e.g. "paywall shown", "purchase started/completed/cancelled"). This uses a random, pseudonymous device identifier as well as your account identifier — <strong>never your email address</strong>. We do not record screen content (no session replay) and do not capture tap or swipe gestures.</p>
+    <p>With your explicit consent (<em>Profile → Privacy → "Usage analytics"</em>), we use <strong>PostHog</strong> for simple product analytics: which screens are visited (names only, no content), as well as events around token purchases (e.g. "paywall shown", "purchase started/completed/cancelled"). This uses a random, pseudonymous device identifier and, if you are signed in, your account identifier — <strong>never your email address</strong>. We do not record screen content (no session replay) and do not capture tap or swipe gestures.</p>
     <p>You can withdraw consent at any time under <em>Profile → Privacy</em>; analytics then stop immediately and the associated identifier is reset on the device.</p>
 
-    <h3>3.6 Purchases and subscription management</h3>
-    <p>For the Pro subscription, which is required to use the app, we use <strong>RevenueCat</strong> as an intermediary between the app and the App Store/Play Store: purchase status, product/subscription identifier, and your account identifier are transmitted there so your subscription is recognized across your devices. Payment data (e.g. card numbers) is handled exclusively by Apple/Google and never reaches us.</p>
+    <h3>3.6 Token purchases and token balance</h3>
+    <p>To sell tokens, we use <strong>RevenueCat</strong> as an intermediary between the app and the App Store/Play Store. Purchase status, product identifier, your token balance and a pseudonymous user identifier (or your account identifier, if you are signed in) are transmitted there so that your balance is kept and, with an account, available on all your devices. Payment data (e.g. card numbers) is handled exclusively by Apple/Google and never reaches us.</p>
+    <p>So that a token is never charged twice, our server (Cloudflare) stores for this pseudonymous identifier which item a token was spent on, how many listing texts have been created for it, and whether the free first scan and the gift token have been used. We also cache valuation results without any personal reference (item, category and condition only) for up to 7 days so the same item does not have to be researched again.</p>
 
     <h3>3.7 What we don't do</h3>
     <p>We do not use <strong>advertising tracking services</strong> and do not share data for advertising purposes. The product analytics described in 3.5c is purely product-related, opt-in, and not linked to advertising networks. The app does not collect location data and does not use contacts.</p>
@@ -192,7 +193,7 @@
         <tr><td>Evaluation of photos and details by AI</td><td>Art. 6(1)(a) GDPR (consent), revocable at any time</td></tr>
         <tr><td>Abuse prevention and service security</td><td>Art. 6(1)(f) GDPR (legitimate interest in secure operation)</td></tr>
         <tr><td>Crash and error reports (Sentry)</td><td>Art. 6(1)(f) GDPR (legitimate interest in a stable app)</td></tr>
-        <tr><td>Processing and managing the Pro subscription (RevenueCat)</td><td>Art. 6(1)(b) GDPR (contract)</td></tr>
+        <tr><td>Processing token purchases and managing the token balance (RevenueCat, Cloudflare)</td><td>Art. 6(1)(b) GDPR (contract)</td></tr>
         <tr><td>Product analytics (PostHog)</td><td>Art. 6(1)(a) GDPR (consent), revocable at any time</td></tr>
         <tr><td>Compliance with legal obligations (e.g. record-keeping)</td><td>Art. 6(1)(c) GDPR</td></tr>
       </table>
@@ -206,12 +207,12 @@
       <table>
         <tr><th>Provider</th><th>Purpose</th><th>Data</th><th>Location</th></tr>
         <tr><td><strong>Anthropic, PBC</strong></td><td>AI recognition, valuation, listing copy</td><td>Photos, item details</td><td>USA</td></tr>
-        <tr><td><strong>Cloudflare, Inc.</strong></td><td>Intermediary ("proxy") between the app and the AI, rate limiting</td><td>Photos and details (pass-through), IP address (briefly)</td><td>USA / worldwide</td></tr>
+        <tr><td><strong>Cloudflare, Inc.</strong></td><td>Intermediary ("proxy") between the app and the AI, rate limiting, token usage</td><td>Photos and details (pass-through), IP address (briefly), pseudonymous user identifier with spent tokens, see 3.6</td><td>USA / worldwide</td></tr>
         <tr><td><strong>Clerk, Inc.</strong></td><td>Sign-in and account management</td><td>Email, name, sign-in identifier</td><td>USA</td></tr>
         <tr><td><strong>Convex, Inc.</strong></td><td>Cloud storage and synchronization</td><td>Items, photos, settings</td><td>USA</td></tr>
         <tr><td><strong>Functional Software, Inc. (Sentry)</strong></td><td>Crash and error reports</td><td>Technical data without content, see 3.5b</td><td>Stored in the EU (Frankfurt); provider headquartered in the USA</td></tr>
-        <tr><td><strong>RevenueCat, Inc.</strong></td><td>Processing and managing the Pro subscription, across devices</td><td>Purchase status, product/subscription identifier, pseudonymous user/account identifier, see 3.6</td><td>USA</td></tr>
-        <tr><td><strong>PostHog, Inc.</strong></td><td>Product analytics (only with consent)</td><td>Visited screens, events around the Pro subscription, pseudonymous identifier, see 3.5c</td><td>Stored in the EU; provider headquartered in the USA</td></tr>
+        <tr><td><strong>RevenueCat, Inc.</strong></td><td>Processing token purchases, token balance</td><td>Purchase status, product identifier, token balance, pseudonymous user/account identifier, see 3.6</td><td>USA</td></tr>
+        <tr><td><strong>PostHog, Inc.</strong></td><td>Product analytics (only with consent)</td><td>Visited screens, events around token purchases, pseudonymous identifier, see 3.5c</td><td>Stored in the EU; provider headquartered in the USA</td></tr>
         <tr><td><strong>Google / Apple</strong></td><td>Sign-in via "Sign in with Google" / "Sign in with Apple", if you choose to</td><td>Identifier, email, name</td><td>USA / EU</td></tr>
       </table>
     </div>
@@ -232,7 +233,8 @@
       <li><strong>AI processing:</strong> we ourselves do not store the photos sent to the AI beyond the request itself.</li>
       <li><strong>Error reports:</strong> stored at Sentry for the retention period set in the project (typically a few months).</li>
       <li><strong>Rate limiting:</strong> IP addresses are processed only for the duration of the time window (about one minute).</li>
-      <li><strong>Purchase data (RevenueCat):</strong> stored for as long as your subscription or account exists, and beyond that for purchase record-keeping.</li>
+      <li><strong>Purchase data and token balance (RevenueCat):</strong> stored for as long as a balance or your account exists, and beyond that for purchase record-keeping.</li>
+      <li><strong>Token usage (Cloudflare):</strong> records of spent tokens are kept for as long as the item can receive listing texts, at most 12 months after last use; cached valuations without personal reference for at most 7 days.</li>
       <li><strong>Product analytics (PostHog):</strong> stored until you withdraw consent, and for no longer than 12 months.</li>
     </ul>
   </section>
@@ -278,7 +280,7 @@
   </section>
 
   <footer>
-    RESAVO — Privacy Policy, last updated September 25, 2026
+    RESAVO — Privacy Policy, last updated October 31, 2026
   </footer>
 </div>
 </body>
