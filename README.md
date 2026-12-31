@@ -1,50 +1,44 @@
-# RESAVO Legal
+# RESAVO: Datenschutz und Nutzungsbedingungen
 
-Rechtstexte und Support-Seite der App [RESAVO](https://apps.apple.com/at/app/resavo/id6816237729), veröffentlicht unter **[resavo.app](https://resavo.app)**.
+**RESAVO** hilft dir herauszufinden, welche ungenutzten Gegenstände du besitzt, was sie wert sind und wie du sie mit wenig Aufwand verkaufst. Du machst ein Foto, RESAVO erkennt den Gegenstand, schätzt seinen Wiederverkaufswert und schreibt dir einen passenden Anzeigentext.
 
-RESAVO hilft dabei, ungenutzte Gegenstände zu erfassen, ihren Wiederverkaufswert zu schätzen und Anzeigentexte für Verkaufsplattformen zu erstellen.
+**RESAVO Legal** ist der Ort für alles Rechtliche rund um die App. Hier kannst du nachlesen, was mit deinen Daten passiert und welche Regeln für die Nutzung gelten.
 
-## Seiten
+## Dokumente
 
-| Seite | Deutsch | Englisch |
+| | Deutsch | English |
 | --- | --- | --- |
-| Datenschutzerklärung | [privacy.html](https://resavo.app/privacy.html) | [privacy-english.html](https://resavo.app/privacy-english.html) |
-| Nutzungsbedingungen | [terms.html](https://resavo.app/terms.html) | [terms-english.html](https://resavo.app/terms-english.html) |
-| Support | [support.html](https://resavo.app/support.html) | – |
+| Datenschutzerklärung | [Lesen](https://resavo.app/privacy.html) | [Read](https://resavo.app/privacy-english.html) |
+| Nutzungsbedingungen | [Lesen](https://resavo.app/terms.html) | [Read](https://resavo.app/terms-english.html) |
 
-Stand: Datenschutzerklärung 31.10.2026, Nutzungsbedingungen 31.12.2026
+## Deine Daten im Überblick
 
-> [!IMPORTANT]
-> Die App und die Store-Einträge verlinken direkt auf diese Adressen. Dateien deshalb nicht umbenennen oder verschieben.
+| Welche Daten | Wofür |
+| --- | --- |
+| Fotos und Angaben zu deinen Gegenständen | Erkennen, Wert schätzen und Anzeigentexte schreiben. Dafür gehen sie an einen KI-Dienst, aber erst, wenn du zugestimmt hast. |
+| E-Mail-Adresse, bei Anmeldung mit Google oder Apple auch dein Name | Nur wenn du ein Konto anlegst. Damit werden deine Gegenstände gesichert und auf deinen Geräten abgeglichen. |
+| Käufe und Token-Guthaben | Damit dein Guthaben erhalten bleibt. Deine Zahlungsdaten bleiben bei Apple oder Google. |
+| IP-Adresse | Wird kurz verarbeitet, um Missbrauch zu verhindern. |
+| Absturz- und Fehlerberichte | Fehler finden und beheben. Fotos, Anzeigentexte und E-Mail-Adresse sind nicht enthalten. |
+| Nutzungsanalyse | Die App verbessern. Nur, wenn du zustimmst. |
 
-## Aufbau
+**Was RESAVO nicht tut:** Es gibt kein Werbe-Tracking und keine Weitergabe deiner Daten für Werbung. Die App erfasst keinen Standort und greift nicht auf deine Kontakte zu.
 
-Statisches HTML ohne Build-Schritt und ohne JavaScript. Das CSS steht direkt in der jeweiligen Datei, die Schriften kommen von Google Fonts. Heller und dunkler Modus folgen der Systemeinstellung.
+**Was du selbst bestimmst:** Ein Konto ist freiwillig. Deine Zustimmungen kannst du jederzeit im Profil unter „Datenschutz“ widerrufen, und dein Konto kannst du direkt in der App löschen.
 
-`index.html` ist die Startseite mit Links zu den deutschen Seiten, `CNAME` verbindet GitHub Pages mit der Domain `resavo.app`.
+Diese Übersicht ist eine Kurzfassung. Verbindlich sind die verlinkten Dokumente.
 
-## Rechtstexte ändern
+## Über die App
 
-Die deutschen Texte werden als Markdown im privaten Repository `resavo-app` unter `docs/legal/` gepflegt. Die Übernahme hierher erfolgt von Hand:
+- Der erste Scan ist kostenlos.
+- Danach nutzt du Tokens, die du einmalig kaufst. Es gibt kein Abo.
+- Wertschätzungen und Texte erstellt eine KI. Sie sind unverbindliche Vorschläge und können ungenau sein.
+- Die Nutzung ist ab 16 Jahren erlaubt.
 
-1. Text in `resavo-app/docs/legal/` ändern.
-2. Änderung in `privacy.html` oder `terms.html` übernehmen.
-3. Englische Fassung in `privacy-english.html` oder `terms-english.html` nachziehen.
-4. Datum in allen geänderten Fassungen und in diesem README aktualisieren.
-5. Seiten lokal prüfen, dann auf `main` veröffentlichen.
-
-Lokale Vorschau unter <http://localhost:8000>:
-
-```bash
-python3 -m http.server 8000
-```
-
-## Veröffentlichung
-
-GitHub Pages liefert den Branch `main` aus dem Hauptverzeichnis aus. Jeder Push auf `main` geht automatisch live.
+[RESAVO im App Store ansehen](https://apps.apple.com/at/app/resavo/id6816237729)
 
 ## Kontakt
 
-Fragen zur App oder zum Datenschutz: [resavo.app/support.html](https://resavo.app/support.html)
+Fragen zur App oder zu deinen Daten? Du erreichst uns über die [Support-Seite](https://resavo.app/support.html).
 
-© 2026 Maximilian Mayr. Alle Rechte vorbehalten.
+© 2026 Maximilian Mayr
