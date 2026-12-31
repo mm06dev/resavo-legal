@@ -11,6 +11,7 @@ const euro = (n) => Math.round(n).toLocaleString('de-DE');
 const stage = $('#stage');
 const phone = $('#stage-phone');
 const hero = $('.hero-text');
+const things = $('.things');
 const sum = $('.sum');
 const finder = $('.finder');
 const bill = [...document.querySelectorAll('.bill li')];
@@ -24,6 +25,12 @@ let queued = false;
 function measure() {
   if (!document.documentElement.classList.contains('live')) return;
   flight.forEach(({ el }) => { el.style.transform = 'none'; });
+  // Die Dinge bekommen genau den Platz, der unter dem Text frei ist, egal wie er umbricht.
+  things.style.removeProperty('--u');
+  const base = things.getBoundingClientRect().bottom;
+  const high = base - Math.min(...flight.map(({ el }) => el.getBoundingClientRect().top));
+  const room = things.offsetTop + things.offsetHeight - hero.offsetTop - hero.offsetHeight - 24;
+  if (high > room) things.style.setProperty('--u', `${(flight[0].el.offsetWidth / 34) * Math.max(0.3, room / high)}px`);
   phone.style.transform = 'none';
   const p = phone.getBoundingClientRect();
   way = flight.map(({ el }) => {
@@ -71,12 +78,13 @@ function mode() {
   document.documentElement.classList.toggle('live', live);
   if (live) { measure(); return; }
   way = [];
-  [hero, phone, sum, finder, ...bill, ...flight.map((f) => f.el)].forEach((el) => el.removeAttribute('style'));
+  [hero, phone, things, sum, finder, ...bill, ...flight.map((f) => f.el)].forEach((el) => el.removeAttribute('style'));
   $('#sum').textContent = '1.400';
 }
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
 addEventListener('resize', measure);
 addEventListener('load', measure);
+document.fonts.ready.then(measure);
 calm.addEventListener('change', mode);
 flat.addEventListener('change', mode);
 mode();
@@ -89,8 +97,9 @@ const edges = () => {
   arrows[1].disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8;
 };
 arrows.forEach((b) => b.addEventListener('click', () => {
-  const step = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
-  rail.scrollBy({ left: Number(b.dataset.dir) * step * 2, behavior: calm.matches ? 'auto' : 'smooth' });
+  // Immer eine ganze Dreiergruppe weiter.
+  const group = rail.children[3].offsetLeft - rail.children[0].offsetLeft;
+  rail.scrollBy({ left: Number(b.dataset.dir) * group, behavior: calm.matches ? 'auto' : 'smooth' });
 }));
 rail.addEventListener('scroll', edges, { passive: true });
 edges();
