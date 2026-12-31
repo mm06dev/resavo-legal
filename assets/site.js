@@ -191,6 +191,164 @@ new IntersectionObserver(([e], o) => {
   if (!e.isIntersecting) return;
   o.disconnect();
   room.classList.add('scan');
-  // Handy: das Bild ist breiter als der Schirm, also beim Stuhl anfangen.
-  pan.scrollLeft = marks[0].offsetLeft + marks[0].offsetWidth / 2 - pan.clientWidth / 2;
+  const goal = Math.min(pan.scrollWidth - pan.clientWidth, marks[0].offsetLeft + marks[0].offsetWidth / 2 - pan.clientWidth / 2);
+  if (goal <= 0) return;
+  if (calm.matches) { pan.scrollLeft = goal; return; }
+  // Handy: einmal von rechts durch den Raum fahren und beim Stuhl halten. Ein Finger auf dem Bild stoppt die Fahrt.
+  const from = pan.scrollWidth - pan.clientWidth;
+  const start = performance.now();
+  let stop = false;
+  pan.addEventListener('pointerdown', () => { stop = true; }, { once: true });
+  const ride = (now) => {
+    if (stop) return;
+    const t = clamp((now - start) / 2600);
+    pan.scrollLeft = from + (goal - from) * smooth(t);
+    if (t < 1) requestAnimationFrame(ride);
+  };
+  pan.scrollLeft = from;
+  requestAnimationFrame(ride);
 }, { threshold: 0.5 }).observe(room);
+
+/* Menü am Handy */
+const root = document.documentElement;
+const burger = $('.burger');
+const links = [...document.querySelectorAll('#menu a')];
+links.forEach((a, i) => a.style.setProperty('--n', i));
+const menu = (on) => {
+  root.classList.toggle('menu', on);
+  burger.setAttribute('aria-expanded', String(on));
+  burger.setAttribute('aria-label', on ? 'Menü schließen' : 'Menü');
+};
+burger.addEventListener('click', () => menu(!root.classList.contains('menu')));
+links.forEach((a) => a.addEventListener('click', () => menu(false)));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu')) { menu(false); burger.focus(); } });
+narrow.addEventListener('change', () => menu(false));
+
+/* Kartenstapel am Handy: die verdeckte Karte tritt etwas zurück */
+const cards = [...document.querySelectorAll('.how .card')];
+function stack() {
+  cards.forEach((card, i) => {
+    const next = cards[i + 1];
+    if (!next || !narrow.matches || calm.matches) { card.style.transform = ''; return; }
+    const covered = clamp(1 - (next.getBoundingClientRect().top - 76) / (innerHeight * 0.8));
+    card.style.transform = `scale(${1 - covered * 0.06})`;
+  });
+}
+addEventListener('scroll', () => requestAnimationFrame(stack), { passive: true });
+narrow.addEventListener('change', stack);
+
+/* Drehteller am Handy: ziehen, schwingt mit der Geschwindigkeit des Fingers aus und rastet ein */
+(() => {
+  const items = [...rail.children].map((li) => ({ name: li.querySelector('h3').textContent, price: li.querySelector('p').textContent, img: li.querySelector('img') }));
+  const n = items.length;
+  const ring = document.createElement('div');
+  ring.className = 'ring';
+  ring.setAttribute('role', 'group');
+  ring.setAttribute('aria-label', 'Beispiele mit geschätztem Wert');
+  ring.innerHTML = '<div class="ring-stage"><div class="ring-disc"></div></div><div class="ring-label" aria-live="polite"><p class="ring-name"></p><p class="ring-price"></p></div><div class="ring-dots"></div>';
+  const plate = ring.querySelector('.ring-stage');
+  const label = ring.querySelector('.ring-label');
+  const dots = ring.querySelector('.ring-dots');
+  const els = items.map((it, i) => {
+    const el = document.createElement('div');
+    el.className = 'ring-item';
+    const img = it.img.cloneNode();
+    img.alt = '';
+    img.draggable = false;
+    el.append(img);
+    plate.append(el);
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', it.name);
+    dot.addEventListener('click', () => { goal = pos + near(i - pos); run(); });
+    dots.append(dot);
+    return el;
+  });
+  rail.after(ring);
+  $('#werte').classList.add('ringed');
+
+  let pos = 0;
+  let goal = 0;
+  let speed = 0; // Dinge pro Sekunde
+  let active = -1;
+  let frame = 0;
+  let last = 0;
+  let drag = null;
+  let labelTimer = 0;
+  const near = (d) => d - Math.round(d / n) * n; // kürzester Weg im Kreis
+
+  function paint() {
+    const R = Math.min(plate.clientWidth * 0.52, 330);
+    els.forEach((el, i) => {
+      const a = (near(i - pos) / n) * Math.PI * 2;
+      const depth = (Math.cos(a) + 1) / 2;
+      el.style.transform = `translate(${Math.sin(a) * R}px, ${-(1 - depth) * plate.clientHeight * 0.13}px) scale(${0.26 + 0.74 * depth ** 1.6})`;
+      el.style.opacity = 0.25 + 0.75 * depth;
+      el.style.zIndex = Math.round(depth * 100);
+    });
+    const now = ((Math.round(pos) % n) + n) % n;
+    if (now === active) return;
+    const first = active < 0;
+    active = now;
+    [...dots.children].forEach((d, i) => d.setAttribute('aria-current', String(i === now)));
+    const write = () => {
+      label.querySelector('.ring-name').textContent = items[active].name;
+      label.querySelector('.ring-price').textContent = items[active].price;
+      label.classList.remove('off');
+    };
+    if (first) { write(); return; }
+    label.classList.add('off');
+    clearTimeout(labelTimer);
+    labelTimer = setTimeout(write, 130);
+  }
+
+  function step(now) {
+    const dt = Math.min(0.032, (now - last) / 1000);
+    last = now;
+    // Kritisch gedämpfte Feder, kein Nachwippen.
+    const w = 9;
+    speed += (w * w * (goal - pos) - 2 * w * speed) * dt;
+    pos += speed * dt;
+    if (Math.abs(goal - pos) < 0.002 && Math.abs(speed) < 0.02) { pos = goal; speed = 0; frame = 0; paint(); return; }
+    paint();
+    frame = requestAnimationFrame(step);
+  }
+  function run() {
+    if (calm.matches) { pos = goal; speed = 0; paint(); return; }
+    if (frame) return;
+    last = performance.now();
+    frame = requestAnimationFrame(step);
+  }
+
+  plate.addEventListener('pointerdown', (e) => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    drag = { id: e.pointerId, x: e.clientX, from: pos, log: [[e.timeStamp, e.clientX]] };
+    plate.setPointerCapture(e.pointerId);
+  });
+  plate.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    pos = drag.from - (e.clientX - drag.x) / (plate.clientWidth * 0.42);
+    drag.log.push([e.timeStamp, e.clientX]);
+    if (drag.log.length > 6) drag.log.shift();
+    paint();
+  });
+  const release = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const [t0, x0] = drag.log[0];
+    const [t1, x1] = drag.log[drag.log.length - 1];
+    const fresh = e.timeStamp - t1 < 80 && t1 > t0;
+    speed = fresh ? (-(x1 - x0) / (t1 - t0)) * 1000 / (plate.clientWidth * 0.42) : 0;
+    goal = Math.round(pos + Math.max(-3, Math.min(3, speed * 0.22)));
+    drag = null;
+    run();
+  };
+  plate.addEventListener('pointerup', release);
+  plate.addEventListener('pointercancel', release);
+  addEventListener('resize', paint);
+
+  // Dreht sich beim ersten Auftauchen einmal herein.
+  if (!calm.matches) pos = -3;
+  paint();
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); run(); } }, { threshold: 0.4 }).observe(plate);
+})();

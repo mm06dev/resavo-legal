@@ -29,7 +29,7 @@
 <header class="nav">
   <div class="nav-in">
     <a class="mark" href="./" aria-label="RESAVO Startseite"><img src="./assets/img/icon.svg" width="26" height="26" alt="">RESAVO</a>
-    <nav aria-label="Hauptnavigation">
+    <nav id="menu" aria-label="Hauptnavigation">
       <a href="#ablauf">So geht’s</a>
       <a href="#werte">Beispiele</a>
       <a href="#daten">Datenschutz</a>
@@ -37,6 +37,7 @@
       <a href="#fragen">Fragen</a>
     </nav>
     <a class="pill" href="https://apps.apple.com/at/app/resavo/id6816237729">App herunterladen</a>
+    <button type="button" class="burger" aria-controls="menu" aria-expanded="false" aria-label="Menü"><i></i><i></i></button>
   </div>
 </header>
 
@@ -143,18 +144,17 @@
   <div class="room-txt">
     <h2 id="room-t" data-in><span>Ein Raum.</span> <span>Ein Durchgang.</span></h2>
     <p class="sub" data-in style="--i:1">Beim Zuhause-Scan fotografierst du einmal quer durchs Zimmer. RESAVO findet die einzelnen Dinge und bewertet sie.</p>
-    <p class="hint" data-in style="--i:2">Tippe auf ein Ding im Bild.</p>
+    <p class="hint" data-in style="--i:2"><span class="d">Tippe auf ein Ding im Bild.</span><span class="m">Wische und tippe auf ein Ding.</span></p>
   </div>
   <div class="room-pic" id="room-pic">
     <div class="room-pan" id="room-pan">
       <div class="room-img">
         <img src="./assets/img/raum.webp" width="2200" height="1467" alt="Heller Wohnraum mit Esstisch, Kinderstühlen, Spielzeug und Pflanzen" loading="lazy">
-        <button type="button" class="mk" style="--l:33.6%;--t:60.4%;--mw:14.4%;--mh:29.4%;--i:0" data-name="Tripp Trapp Hochstuhl" data-meta="Stokke · Sehr gut" data-value="50 bis 90 €" data-basis="60 % sicher · 40 Vergleichsangebote" aria-label="Tripp Trapp Hochstuhl, Wert ansehen" aria-expanded="false"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24V0H24M76 0H100V24M100 76V100H76M24 100H0V76"/></svg></button>
-        <button type="button" class="mk" style="--l:62.6%;--t:61%;--mw:12.8%;--mh:30.8%;--i:1" data-name="Tripp Trapp in Grün" data-meta="Stokke · Gut" data-value="55 bis 90 €" data-basis="60 % sicher · 25 Vergleichsangebote" aria-label="Tripp Trapp in Grün, Wert ansehen" aria-expanded="false"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24V0H24M76 0H100V24M100 76V100H76M24 100H0V76"/></svg></button>
-        <button type="button" class="mk" style="--l:49.2%;--t:59.6%;--mw:12.6%;--mh:11.2%;--i:2" data-name="Esstisch" data-meta="Möbel · Wie neu" data-value="70 bis 150 €" data-basis="45 % sicher · 20 Vergleichsangebote" aria-label="Esstisch, Wert ansehen" aria-expanded="false"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24V0H24M76 0H100V24M100 76V100H76M24 100H0V76"/></svg></button>
-        <button type="button" class="mk" style="--l:28.8%;--t:75.6%;--mw:5.6%;--mh:9%;--i:3" data-name="Nachziehspielzeug Ente" data-meta="Kindersachen · Sehr gut" data-value="5 bis 12 €" data-basis="50 % sicher · 38 Vergleichsangebote" aria-label="Nachziehspielzeug Ente, Wert ansehen" aria-expanded="false"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24V0H24M76 0H100V24M100 76V100H76M24 100H0V76"/></svg></button>
-        <button type="button" class="mk" style="--l:75.1%;--t:65.2%;--mw:6.8%;--mh:13.2%;--i:4" data-name="Nachttisch in Betonoptik" data-meta="Möbel · Gut" data-value="20 bis 40 €" data-basis="45 % sicher · 18 Vergleichsangebote" aria-label="Nachttisch in Betonoptik, Wert ansehen" aria-expanded="false"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24V0H24M76 0H100V24M100 76V100H76M24 100H0V76"/></svg></button>
-        <button type="button" class="mk" style="--l:82%;--t:39%;--mw:11.6%;--mh:25%;--i:5" data-name="Ziergras im Keramiktopf" data-meta="Haushalt · Gut" data-value="8 bis 25 €" data-basis="40 % sicher · 8 Vergleichsangebote" aria-label="Ziergras im Keramiktopf, Wert ansehen" aria-expanded="false"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24V0H24M76 0H100V24M100 76V100H76M24 100H0V76"/></svg></button>
+        <button type="button" class="mk" style="--l:33.6%;--t:60.4%;--mw:14.4%;--mh:29.4%;--i:0" data-name="Tripp Trapp Hochstuhl" data-meta="Stokke · Sehr gut" data-value="50 bis 90 €" data-basis="85 % sicher erkannt · 40 Angebote" aria-label="Tripp Trapp Hochstuhl, Wert ansehen" aria-expanded="false"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24V0H24M76 0H100V24M100 76V100H76M24 100H0V76"/></svg></button>
+        <button type="button" class="mk" style="--l:62.6%;--t:61%;--mw:12.8%;--mh:30.8%;--i:1" data-name="Tripp Trapp in Grün" data-meta="Stokke · Gut" data-value="55 bis 90 €" data-basis="75 % sicher erkannt · 25 Angebote" aria-label="Tripp Trapp in Grün, Wert ansehen" aria-expanded="false"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24V0H24M76 0H100V24M100 76V100H76M24 100H0V76"/></svg></button>
+        <button type="button" class="mk" style="--l:49.2%;--t:59.6%;--mw:12.6%;--mh:11.2%;--i:2" data-name="Esstisch" data-meta="Möbel · Wie neu" data-value="70 bis 150 €" data-basis="75 % sicher erkannt · 20 Angebote" aria-label="Esstisch, Wert ansehen" aria-expanded="false"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24V0H24M76 0H100V24M100 76V100H76M24 100H0V76"/></svg></button>
+        <button type="button" class="mk" style="--l:75.1%;--t:65.2%;--mw:6.8%;--mh:13.2%;--i:4" data-name="Nachttisch in Betonoptik" data-meta="Möbel · Gut" data-value="20 bis 40 €" data-basis="75 % sicher erkannt · 18 Angebote" aria-label="Nachttisch in Betonoptik, Wert ansehen" aria-expanded="false"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24V0H24M76 0H100V24M100 76V100H76M24 100H0V76"/></svg></button>
+        <button type="button" class="mk" style="--l:82%;--t:39%;--mw:11.6%;--mh:25%;--i:5" data-name="Ziergras im Keramiktopf" data-meta="Haushalt · Gut" data-value="8 bis 25 €" data-basis="75 % sicher erkannt · 8 Angebote" aria-label="Ziergras im Keramiktopf, Wert ansehen" aria-expanded="false"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24V0H24M76 0H100V24M100 76V100H76M24 100H0V76"/></svg></button>
       </div>
     </div>
     <div class="pop" id="pop" role="status" hidden>
@@ -175,7 +175,14 @@
     <article class="tile wide" data-in>
       <h3>Verkauft wird, wo du willst.</h3>
       <p>RESAVO schlägt passende Plattformen vor. Eingestellt wird von dir, nie in deinem Namen.</p>
-      <ul class="sites"><li class="p1">willhaben</li><li class="p2">Kleinanzeigen</li><li class="p3">eBay</li><li class="p4">Vinted</li><li class="p5">Ricardo</li><li class="p6">Facebook Marketplace</li></ul>
+      <ul class="sites">
+        <li><b>willhaben</b><span>Österreich</span></li>
+        <li><b>Kleinanzeigen</b><span>Deutschland</span></li>
+        <li><b>Ricardo</b><span>Schweiz</span></li>
+        <li><b>eBay</b><span>Technik und Sammlerstücke</span></li>
+        <li><b>Vinted</b><span>Kleidung und Kindersachen</span></li>
+        <li><b>Facebook</b><span>Marketplace in der Nähe</span></li>
+      </ul>
     </article>
     <article class="tile green" data-in style="--i:1">
       <p class="tile-n">0 %</p>
@@ -231,17 +238,37 @@
 
 <footer>
   <div class="wrap">
-    <p class="claim">Was bei dir herumsteht, sucht gerade jemand.</p>
-    <div class="foot">
-      <p>© 2026 Maximilian Mayr, Österreich</p>
-      <ul>
+    <div class="foot-top">
+      <div class="foot-brand">
+        <p class="foot-mark"><img src="./assets/img/icon.svg" width="44" height="44" alt="">RESAVO</p>
+        <p class="claim">Was bei dir herumsteht, sucht gerade jemand.</p>
+      </div>
+      <div class="qr">
+        <img src="./assets/img/qr.svg" width="104" height="104" alt="QR-Code zur RESAVO-Seite im App Store" loading="lazy">
+        <p>Mit dem iPhone scannen und laden</p>
+      </div>
+    </div>
+    <div class="foot-cols">
+      <div><h2>App</h2><ul>
+        <li><a href="#ablauf">So geht’s</a></li>
+        <li><a href="#werte">Beispiele</a></li>
+        <li><a href="#preise">Preise</a></li>
+        <li><a href="https://apps.apple.com/at/app/resavo/id6816237729">Im App Store ansehen</a></li>
+      </ul></div>
+      <div><h2>Hilfe</h2><ul>
+        <li><a href="#fragen">Häufige Fragen</a></li>
+        <li><a href="./support.html">Support und Kontakt</a></li>
+      </ul></div>
+      <div><h2>Rechtliches</h2><ul>
         <li><a href="./privacy.html">Datenschutz</a></li>
         <li><a href="./terms.html">Nutzungsbedingungen</a></li>
-        <li><a href="./support.html">Support</a></li>
-        <li><a href="./privacy-english.html" lang="en">Privacy policy</a></li>
-        <li><a href="./terms-english.html" lang="en">Terms of use</a></li>
-      </ul>
+      </ul></div>
+      <div lang="en"><h2>English</h2><ul>
+        <li><a href="./privacy-english.html">Privacy policy</a></li>
+        <li><a href="./terms-english.html">Terms of use</a></li>
+      </ul></div>
     </div>
+    <p class="foot-end"><span>© 2026 Maximilian Mayr</span><span>Entwickelt in Österreich</span></p>
   </div>
 </footer>
 </body>
