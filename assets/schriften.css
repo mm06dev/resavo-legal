@@ -1,2 +1,4 @@
 /* Auf Apple-Geräten kommt die Systemschrift, sonst Inter. Beides ohne fremde Server. */
 @font-face{font-family:"Inter";src:url(fonts/Inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* Nur für die Karte im Raumbild, sie sieht aus wie in der App. */
+@font-face{font-family:"Instrument Serif";src:url(fonts/InstrumentSerif-Italic.woff2) format("woff2");font-style:italic;font-display:swap}

@@ -125,4 +125,72 @@ const seen = new IntersectionObserver((entries) => {
   for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
 }, { rootMargin: '0px 0px -8% 0px' });
 document.querySelectorAll('[data-in]').forEach((el) => seen.observe(el));
-new IntersectionObserver(([e], o) => { if (e.isIntersecting) { e.target.classList.add('scan'); o.disconnect(); } }, { threshold: 0.5 }).observe($('#room-pic'));
+
+/* Raum: Tippen auf ein Ding öffnet seine Karte */
+const room = $('#room-pic');
+const pan = $('#room-pan');
+const pop = $('#pop');
+const marks = [...document.querySelectorAll('.mk')];
+const narrow = matchMedia('(max-width: 900px)');
+let open = null;
+let hideTimer = 0;
+
+function place(mark) {
+  if (narrow.matches) return;
+  const f = room.getBoundingClientRect();
+  const m = mark.getBoundingClientRect();
+  const right = m.right - f.left + 18;
+  const fits = right + pop.offsetWidth + 14 <= f.width;
+  const left = fits ? right : m.left - f.left - pop.offsetWidth - 18;
+  const top = Math.min(f.height - pop.offsetHeight - 14, Math.max(14, m.top - f.top + m.height / 2 - pop.offsetHeight / 2));
+  pop.style.left = `${left}px`;
+  pop.style.top = `${top}px`;
+  pop.style.setProperty('--ox', fits ? '0%' : '100%');
+  pop.style.setProperty('--oy', `${m.top - f.top + m.height / 2 - top}px`);
+}
+
+function crop(mark) {
+  // Ausschnitt aus dem Raumbild, mittig auf das Ding.
+  const el = pop.querySelector('.pop-pic');
+  const [l, t, w, h] = ['--l', '--t', '--mw', '--mh'].map((v) => parseFloat(mark.style.getPropertyValue(v)) / 100);
+  const W = Math.min(el.clientWidth / (w * 1.25), (el.clientHeight * 1.4996) / (h * 1.2));
+  const H = W / 1.4996;
+  el.style.backgroundSize = `${W}px ${H}px`;
+  el.style.backgroundPosition = `${el.clientWidth / 2 - (l + w / 2) * W}px ${el.clientHeight / 2 - (t + h / 2) * H}px`;
+}
+
+function closePop(back) {
+  if (!open) return;
+  open.setAttribute('aria-expanded', 'false');
+  if (back) open.focus({ preventScroll: true });
+  open = null;
+  pop.classList.add('off');
+  hideTimer = setTimeout(() => { pop.hidden = true; }, 220);
+}
+
+function openPop(mark) {
+  clearTimeout(hideTimer);
+  if (open) open.setAttribute('aria-expanded', 'false');
+  open = mark;
+  mark.setAttribute('aria-expanded', 'true');
+  for (const k of ['name', 'meta', 'value', 'basis']) pop.querySelector(`.pop-${k}`).textContent = mark.dataset[k];
+  pop.classList.add('off');
+  pop.hidden = false;
+  place(mark);
+  crop(mark);
+  if (narrow.matches) pan.scrollTo({ left: mark.offsetLeft + mark.offsetWidth / 2 - pan.clientWidth / 2, behavior: calm.matches ? 'auto' : 'smooth' });
+  requestAnimationFrame(() => requestAnimationFrame(() => pop.classList.remove('off')));
+}
+
+marks.forEach((m) => m.addEventListener('click', () => (open === m ? closePop() : openPop(m))));
+pop.querySelector('.pop-x').addEventListener('click', () => closePop(true));
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closePop(true); });
+document.addEventListener('click', (e) => { if (open && !e.target.closest('.mk, .pop')) closePop(); });
+addEventListener('resize', () => { if (open) { place(open); crop(open); } });
+new IntersectionObserver(([e], o) => {
+  if (!e.isIntersecting) return;
+  o.disconnect();
+  room.classList.add('scan');
+  // Handy: das Bild ist breiter als der Schirm, also beim Stuhl anfangen.
+  pan.scrollLeft = marks[0].offsetLeft + marks[0].offsetWidth / 2 - pan.clientWidth / 2;
+}, { threshold: 0.5 }).observe(room);
