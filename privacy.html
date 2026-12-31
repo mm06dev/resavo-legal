@@ -89,7 +89,7 @@
     .toc ol{ columns: 1; }
   }
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="./assets/schriften.css">
 </head>
 <body>
 <div class="wrap">
@@ -102,7 +102,7 @@
   </header>
 
   <h1 id="top">Datenschutzerklärung für RESAVO</h1>
-  <div class="stand">Stand: 31.10.2026</div>
+  <div class="stand">Stand: 31.12.2026</div>
   <p class="lede">Diese Datenschutzerklärung gilt für die App <strong>RESAVO</strong> (iOS und Android) und erklärt, welche personenbezogenen Daten wir verarbeiten, wozu, auf welcher Rechtsgrundlage und welche Rechte du hast. Sie gilt für beide App-Stores gleichermaßen.</p>
 
   <div class="toc">
@@ -145,7 +145,7 @@
     <h3>3.1 Fotos und Angaben zu deinen Gegenständen</h3>
     <ul>
       <li>Fotos, die du mit der Kamera aufnimmst oder aus deiner Fotobibliothek auswählst</li>
-      <li>Angaben zum Gegenstand (Name, Marke, Modell, Kategorie, Zustand, Preisschätzung, Score, Status wie „Hochgeladen" oder „Verkauft", Verkaufspreis und -datum, gewählte Plattform)</li>
+      <li>Angaben zum Gegenstand (Name, Marke, Modell, Kategorie, Zustand, erkannte Merkmale wie Farbe, Zubehör oder Gebrauchsspuren, Preisschätzung, Score, Status wie „Hochgeladen" oder „Verkauft", Verkaufspreis und -datum, gewählte Plattform)</li>
       <li>von dir bearbeitete Anzeigentexte (Titel, Beschreibung)</li>
     </ul>
     <p>Ohne Konto bleiben diese Daten auf deinem Gerät. Bist du angemeldet, werden sie zusätzlich in unserer Cloud gespeichert (siehe 3.3).</p>
@@ -173,7 +173,7 @@
     <p>Damit wir Fehler beheben können, sendet die App bei Abstürzen und Fehlern einen technischen Bericht an <strong>Sentry</strong>: Fehlermeldung, Ablauf im Programm (Stack-Trace), App-Version, Betriebssystem und Gerätemodell sowie die Stationen unmittelbar vor dem Fehler (z. B. „Anfrage an den KI-Dienst fehlgeschlagen", ohne Inhalte). Diese Berichte enthalten <strong>keine Fotos, keine Texte deiner Anzeigen, keine E-Mail-Adresse und keine Konto-Kennung</strong>. Wir aktivieren weder Bildschirmaufnahmen noch Sitzungsaufzeichnung und messen keine Nutzungsleistung.</p>
 
     <h3>3.5c Nutzungsanalyse (optional, nur mit deiner Zustimmung)</h3>
-    <p>Mit deiner ausdrücklichen Zustimmung (<em>Profil → Datenschutz → „Nutzungsanalyse"</em>) verwenden wir <strong>PostHog</strong> für einfache Produktanalyse: welche Bildschirme besucht werden (Namen, keine Inhalte), sowie Ereignisse rund um den Token-Kauf (z. B. „Paywall angezeigt", „Kauf gestartet/abgeschlossen/abgebrochen"). Dabei wird eine zufällige, pseudonyme Geräte-Kennung sowie, falls du angemeldet bist, deine Konto-Kennung verwendet — <strong>nie deine E-Mail-Adresse</strong>. Wir zeichnen keine Bildschirminhalte auf (keine Session Replay) und erfassen keine Tipp-/Wisch-Gesten.</p>
+    <p>Mit deiner ausdrücklichen Zustimmung (<em>Profil → Datenschutz → „Nutzungsanalyse"</em>) verwenden wir <strong>PostHog</strong> für einfache Produktanalyse: welche Bildschirme besucht werden (Namen, keine Inhalte), sowie Ereignisse zu den wichtigsten Schritten in der App: Einrichtung abgeschlossen (mit Land), Scan fertig, Anzeigentext kopiert, Anzeige online und Gegenstand verkauft (jeweils nur mit Kategorie, Verkaufsart, Plattform und ob ein Token genutzt wurde) sowie Token-Kauf (z. B. „Paywall angezeigt", „Kauf gestartet/abgeschlossen/abgebrochen"). Namen, Fotos, Texte und Preise deiner Gegenstände sind nicht enthalten. Dabei wird eine zufällige, pseudonyme Geräte-Kennung sowie, falls du angemeldet bist, deine Konto-Kennung verwendet — <strong>nie deine E-Mail-Adresse</strong>. Wir zeichnen keine Bildschirminhalte auf (keine Session Replay) und erfassen keine Tipp-/Wisch-Gesten.</p>
     <p>Du kannst die Zustimmung jederzeit unter <em>Profil → Datenschutz</em> widerrufen; die Analyse wird dann sofort beendet und die zugehörige Kennung auf dem Gerät zurückgesetzt.</p>
 
     <h3>3.6 Token-Käufe und Token-Guthaben</h3>
@@ -212,7 +212,7 @@
         <tr><td><strong>Convex, Inc.</strong></td><td>Cloud-Speicherung und Synchronisierung</td><td>Gegenstände, Fotos, Einstellungen</td><td>USA</td></tr>
         <tr><td><strong>Functional Software, Inc. (Sentry)</strong></td><td>Absturz- und Fehlerberichte</td><td>technische Daten ohne Inhalte, siehe 3.5b</td><td>Speicherung in der EU (Frankfurt); Anbieter mit Sitz in den USA</td></tr>
         <tr><td><strong>RevenueCat, Inc.</strong></td><td>Abwicklung von Token-Käufen, Token-Guthaben</td><td>Kaufstatus, Produkt-Kennung, Token-Guthaben, pseudonyme Nutzer- bzw. Konto-Kennung, siehe 3.6</td><td>USA</td></tr>
-        <tr><td><strong>PostHog, Inc.</strong></td><td>Nutzungsanalyse (nur mit Einwilligung)</td><td>besuchte Bildschirme, Ereignisse rund um den Token-Kauf, pseudonyme Kennung, siehe 3.5c</td><td>Speicherung in der EU; Anbieter mit Sitz in den USA</td></tr>
+        <tr><td><strong>PostHog, Inc.</strong></td><td>Nutzungsanalyse (nur mit Einwilligung)</td><td>besuchte Bildschirme, Ereignisse zu den wichtigsten Schritten und zum Token-Kauf, pseudonyme Kennung, siehe 3.5c</td><td>Speicherung in der EU; Anbieter mit Sitz in den USA</td></tr>
         <tr><td><strong>Google / Apple</strong></td><td>Anmeldung über „Mit Google" / „Mit Apple", sofern du sie wählst</td><td>Kennung, E-Mail, Name</td><td>USA / EU</td></tr>
       </table>
     </div>
@@ -280,7 +280,7 @@
   </section>
 
   <footer>
-    RESAVO — Datenschutzerklärung, Stand 31.10.2026
+    RESAVO — Datenschutzerklärung, Stand 31.12.2026
   </footer>
 </div>
 </body>
