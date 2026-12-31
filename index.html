@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RESAVO: Was ist das noch wert?</title>
 <meta name="description" content="RESAVO erkennt deine Dinge auf einem Foto, schätzt den Wiederverkaufswert und schreibt die Anzeige. Für iPhone, der erste Scan ist gratis.">
-<meta name="theme-color" content="#151A16">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-itunes-app" content="app-id=6816237729">
 <link rel="canonical" href="https://resavo.app/">
 <meta property="og:type" content="website">
@@ -17,8 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./assets/img/icon-180.png">
-<link rel="preload" href="./assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./assets/img/kitchenaid.webp" as="image">
+<link rel="preload" href="./assets/img/ding-kitchenaid.webp" as="image">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="./assets/schriften.css">
 <link rel="stylesheet" href="./assets/site.css">
@@ -27,189 +26,250 @@
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt</a>
 
-<header class="top">
-  <a class="mark" href="./" aria-label="RESAVO Startseite">RESAVO</a>
-  <nav aria-label="Hauptnavigation">
-    <a href="#ablauf">Ablauf</a>
-    <a href="#daten">Daten</a>
-    <a href="#preise">Preise</a>
-    <a href="#fragen">Fragen</a>
-  </nav>
-  <a class="get" href="https://apps.apple.com/at/app/resavo/id6816237729">App laden</a>
+<header class="nav">
+  <div class="nav-in">
+    <a class="mark" href="./" aria-label="RESAVO Startseite"><img src="./assets/img/icon.svg" width="26" height="26" alt="">RESAVO</a>
+    <nav id="menu" aria-label="Hauptnavigation">
+      <a href="#ablauf">So geht’s</a>
+      <a href="#werte">Beispiele</a>
+      <a href="#daten">Datenschutz</a>
+      <a href="#preise">Preise</a>
+      <a href="#fragen">Fragen</a>
+    </nav>
+    <a class="pill" href="https://apps.apple.com/at/app/resavo/id6816237729">App herunterladen</a>
+    <button type="button" class="burger" aria-controls="menu" aria-expanded="false" aria-label="Menü"><i></i><i></i></button>
+  </div>
 </header>
 
 <main id="inhalt">
 
-<section class="hero" aria-labelledby="titel">
-  <div class="hero-text">
-    <h1 id="titel"><span class="ln"><span>Was ist das</span></span> <span class="ln"><span>noch wert?</span></span></h1>
-    <p class="lead" data-rise style="--i:3">RESAVO erkennt deine Dinge auf einem Foto, schätzt den Wiederverkaufswert und schreibt dir die Anzeige.</p>
-    <div class="hero-act" data-rise style="--i:4">
-      <a class="badge" href="https://apps.apple.com/at/app/resavo/id6816237729"><img src="./assets/img/appstore.svg" width="180" height="60" alt="Laden im App Store"></a>
-      <p>Der erste Scan ist gratis. Kein Abo.</p>
-    </div>
-  </div>
-
-  <div class="lot" id="lot">
-    <div class="lot-pic">
-      <img id="lot-img" src="./assets/img/kitchenaid.webp" width="1500" height="1480" alt="Dunkelrote KitchenAid Artisan Küchenmaschine auf einer Holzkommode" fetchpriority="high">
-      <svg class="corners" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14V0H14M86 0H100V14M100 86V100H86M14 100H0V86"/></svg>
-    </div>
-    <div class="lot-label" aria-live="polite">
-      <div>
-        <p class="lot-name" id="lot-name">KitchenAid Artisan</p>
-        <p class="lot-basis" id="lot-basis">Guter Zustand, 80 Vergleichsangebote</p>
+<section class="stage" id="stage" aria-labelledby="titel">
+  <div class="stage-pin">
+    <div class="hero-text">
+      <h1 id="titel">Was ist das noch wert?</h1>
+      <p class="lead">Ein Foto genügt. RESAVO schätzt den Wert und schreibt die Anzeige.</p>
+      <div class="hero-act">
+        <a class="badge" href="https://apps.apple.com/at/app/resavo/id6816237729"><img src="./assets/img/appstore.svg" width="156" height="52" alt="Laden im App Store"></a>
+        <span>Der erste Scan ist gratis.</span>
       </div>
-      <p class="lot-price"><span id="lot-low">240</span> bis <span id="lot-high">360</span> €</p>
     </div>
-    <div class="lot-pick" role="group" aria-label="Gegenstand auswählen">
-      <button type="button" aria-pressed="true" data-i="0"><img src="./assets/img/kitchenaid-klein.webp" width="260" height="257" alt="KitchenAid Artisan"></button>
-      <button type="button" aria-pressed="false" data-i="1"><img src="./assets/img/technics-klein.webp" width="260" height="195" alt="Technics SL-1200"></button>
-      <button type="button" aria-pressed="false" data-i="2"><img src="./assets/img/makita-klein.webp" width="260" height="347" alt="Makita Akkuschrauber"></button>
-      <button type="button" aria-pressed="false" data-i="3"><img src="./assets/img/walkman-klein.webp" width="260" height="347" alt="Sony Walkman"></button>
-      <button type="button" aria-pressed="false" data-i="4"><img src="./assets/img/thermomix-klein.webp" width="260" height="325" alt="Thermomix TM5"></button>
+
+    <div class="sum" aria-hidden="true">
+      <p class="sum-n"><span id="sum">1.400</span> €</p>
+      <p class="sum-t">So viel ist das zusammen noch wert.</p>
     </div>
-    <p class="lot-note">Tippe auf ein Bild. Alle Werte hat die App im November 2026 aus genau diesen Fotos geschätzt.</p>
+
+    <div class="phone stage-phone" id="stage-phone">
+      <div class="screen">
+        <img src="./assets/img/app-start.webp" width="780" height="1696" alt="RESAVO zeigt einen geschätzten Gesamtwert von 1.400 Euro und schlägt vor, was zuerst verkauft werden soll">
+        <div class="finder" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M2 24V12A10 10 0 0 1 12 2H24M76 2H88A10 10 0 0 1 98 12V24M98 76V88A10 10 0 0 1 88 98H76M24 98H12A10 10 0 0 1 2 88V76"/></svg></div>
+      </div>
+    </div>
+
+    <div class="things" aria-hidden="true">
+      <div class="thing t-thermomix"><img src="./assets/img/ding-thermomix.webp" width="900" height="1061" alt=""></div>
+      <div class="thing t-makita"><img src="./assets/img/ding-makita.webp" width="820" height="1086" alt=""></div>
+      <div class="thing t-kitchenaid"><img src="./assets/img/ding-kitchenaid.webp" width="1200" height="1170" alt=""></div>
+      <div class="thing t-technics"><img src="./assets/img/ding-technics.webp" width="1500" height="817" alt=""></div>
+      <div class="thing t-walkman"><img src="./assets/img/ding-walkman.webp" width="860" height="1032" alt=""></div>
+    </div>
+
+    <ol class="bill">
+      <li><span>KitchenAid Artisan</span><b>300 €</b></li>
+      <li><span>Thermomix TM5</span><b>380 €</b></li>
+      <li><span>Makita Akkuschrauber</span><b>75 €</b></li>
+      <li><span>Technics SL-1200</span><b>600 €</b></li>
+      <li><span>Sony Walkman</span><b>45 €</b></li>
+    </ol>
   </div>
 </section>
 
-<section class="steps" id="ablauf" aria-labelledby="ablauf-t">
-  <h2 id="ablauf-t">Vom Regal zur fertigen Anzeige</h2>
-  <div class="step s1">
-    <p class="say">Zuerst machst du ein Foto.</p>
-    <figure class="card photo" data-ui data-reveal>
-      <img src="./assets/img/walkman.webp" width="1300" height="1733" alt="Silberner Sony Walkman mit Kopfhörern auf hellem Untergrund" loading="lazy">
-      <svg class="corners" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14V0H14M86 0H100V14M100 86V100H86M14 100H0V86"/></svg>
-    </figure>
+<section class="how wrap" id="ablauf" aria-labelledby="ablauf-t">
+  <h2 id="ablauf-t" data-in>Vom Foto zur Anzeige.</h2>
+  <div class="cards3">
+    <article class="card shot" data-in>
+      <div class="card-txt"><h3>Fotografieren</h3><p>Halte die Kamera drauf. Mehr brauchst du nicht zu wissen.</p></div>
+      <div class="phone"><div class="screen cam">
+        <img src="./assets/img/app-kamera.webp" width="780" height="1696" alt="Eine rote KitchenAid im Kamerabild" loading="lazy">
+        <svg class="cam-f" viewBox="0 0 100 100" aria-hidden="true"><path d="M2 24V12A10 10 0 0 1 12 2H24M76 2H88A10 10 0 0 1 98 12V24M98 76V88A10 10 0 0 1 88 98H76M24 98H12A10 10 0 0 1 2 88V76"/></svg>
+        <i class="cam-b" aria-hidden="true"></i>
+      </div></div>
+    </article>
+    <article class="card" data-in style="--i:1">
+      <div class="card-txt"><h3>Wert sehen</h3><p>RESAVO nennt Modell und Zustand und vergleicht mit echten Angeboten.</p></div>
+      <div class="phone"><div class="screen"><img src="./assets/img/app-wert.webp" width="780" height="1696" alt="RESAVO schätzt die KitchenAid Artisan auf 240 bis 360 Euro, auf Basis von 80 Vergleichsangeboten" loading="lazy"></div></div>
+    </article>
+    <article class="card" data-in style="--i:2">
+      <div class="card-txt"><h3>Verkaufen</h3><p>Titel, Beschreibung und Preis sind fertig. Du kopierst sie und stellst ein.</p></div>
+      <div class="phone"><div class="screen"><img src="./assets/img/app-anzeige.webp" width="780" height="1696" alt="Fertiger Anzeigentext für die KitchenAid Artisan in RESAVO" loading="lazy"></div></div>
+    </article>
   </div>
-  <div class="step s2">
-    <p class="say">Dann kennst du Modell und Wert.</p>
-    <div class="card facts" data-ui data-reveal style="--i:1">
-      <p class="card-name">Sony Walkman WM-EX116</p>
-      <dl>
-        <div><dt>Marke</dt><dd>Sony</dd></div>
-        <div><dt>Farbe</dt><dd>Silber und Schwarz</dd></div>
-        <div><dt>Zubehör</dt><dd>Kopfhörer und Kabel</dd></div>
-        <div><dt>Zustand</dt><dd>Gut, Gebrauchsspuren</dd></div>
-      </dl>
-      <p class="card-value"><span>Geschätzter Wert</span>30 bis 60 €</p>
-    </div>
+</section>
+
+<section class="line" id="werte" aria-labelledby="werte-t">
+  <div class="line-head wrap">
+    <h2 id="werte-t" data-in>Steht das auch bei dir?</h2>
+    <div class="arrows"><button type="button" data-dir="-1" aria-label="Zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" data-dir="1" aria-label="Weiter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
   </div>
-  <div class="step s3">
-    <p class="say">Und der Text zum Verkaufen steht.</p>
-    <div class="card ad" data-ui data-reveal style="--i:2">
-      <p class="card-name">Sony Walkman WM-EX116, gebraucht, guter Zustand, funktionstüchtig</p>
-      <p>Tragbarer Cassetten-Player Sony WM-EX116 in Silber und Schwarz. Das Gerät ist funktionstüchtig, weist sichtbare Gebrauchsspuren auf und ist in gutem Zustand. Kopfhörer und Kabel sind vorhanden.</p>
-      <p class="ad-foot"><span>45 €</span><span class="copy">Text kopieren</span></p>
+  <ul class="rail" id="rail" tabindex="0" aria-label="Beispiele mit geschätztem Wert">
+    <li class="item"><div><img src="./assets/img/ding-switch.webp" width="1100" height="533" alt="" loading="lazy"></div><h3>Nintendo Switch</h3><p>115 bis 165 €</p></li>
+    <li class="item"><div><img src="./assets/img/ding-kitchenaid.webp" width="1200" height="1170" alt="" loading="lazy"></div><h3>KitchenAid Artisan</h3><p>240 bis 360 €</p></li>
+    <li class="item"><div><img src="./assets/img/ding-walkman.webp" width="860" height="1032" alt="" loading="lazy"></div><h3>Sony Walkman</h3><p>30 bis 60 €</p></li>
+    <li class="item"><div><img src="./assets/img/ding-makita.webp" width="820" height="1086" alt="" loading="lazy"></div><h3>Makita Akkuschrauber</h3><p>55 bis 100 €</p></li>
+    <li class="item"><div><img src="./assets/img/ding-thermomix.webp" width="900" height="1061" alt="" loading="lazy"></div><h3>Thermomix TM5</h3><p>320 bis 450 €</p></li>
+    <li class="item"><div><img src="./assets/img/ding-technics.webp" width="1500" height="817" alt="" loading="lazy"></div><h3>Technics SL-1200</h3><p>480 bis 720 €</p></li>
+    <li class="item"><div><img src="./assets/img/ding-fritteuse.webp" width="700" height="1018" alt="" loading="lazy"></div><h3>Heißluftfritteuse</h3><p>35 bis 70 €</p></li>
+  </ul>
+  <p class="fine wrap">Beispiele, von der App im November 2026 geschätzt. Dein Wert hängt von Zustand, Ort und Zeitpunkt ab.</p>
+</section>
+
+<section class="mode" aria-labelledby="mode-t">
+  <div class="mode-txt">
+    <h2 id="mode-t" data-in>Schnell weg oder mehr dafür.</h2>
+    <p class="sub" data-in style="--i:1">Du entscheidest, was dir wichtiger ist. RESAVO schreibt für jeden Weg eine eigene Anzeige.</p>
+  </div>
+  <img class="mode-pic" src="./assets/img/ding-technics.webp" width="1500" height="817" alt="Technics SL-1200 Plattenspieler" loading="lazy">
+  <div class="mode-ui">
+    <p class="mode-n" aria-live="polite"><span id="mode-n">600</span> €</p>
+    <div class="seg" role="radiogroup" aria-label="Verkaufsart">
+      <span class="seg-thumb" aria-hidden="true"></span>
+      <label><input type="radio" name="m" value="480"><span>Schnell</span></label>
+      <label><input type="radio" name="m" value="600" checked><span>Ausgewogen</span></label>
+      <label><input type="radio" name="m" value="720"><span>Max Preis</span></label>
     </div>
   </div>
 </section>
 
 <section class="room" aria-labelledby="room-t">
-  <div class="room-pic shutter" data-reveal><img src="./assets/img/kleiderstange.webp" width="1600" height="2134" alt="Kleiderstange mit Jacken und Hemden im warmen Abendlicht" loading="lazy"></div>
-  <div class="room-text">
-    <h2 id="room-t" data-reveal>Ein ganzes Zimmer in einem Durchgang</h2>
-    <p data-reveal style="--i:1">Beim Zuhause-Scan fotografierst du quer durch den Raum. RESAVO ordnet die Bilder den einzelnen Dingen zu und bewertet alles zusammen.</p>
-    <p data-reveal style="--i:2">Danach siehst du, was deine Sachen insgesamt wert sind und womit du am besten anfängst.</p>
+  <div class="room-txt">
+    <h2 id="room-t" data-in><span>Ein Raum.</span> <span>Ein Durchgang.</span></h2>
+    <p class="sub" data-in style="--i:1">Beim Zuhause-Scan fotografierst du einmal quer durchs Zimmer. RESAVO findet die einzelnen Dinge und bewertet sie.</p>
+    <p class="hint" data-in style="--i:2"><span class="d">Tippe auf ein Ding im Bild.</span><span class="m">Wische und tippe auf ein Ding.</span></p>
   </div>
-  <div class="phone" data-ui data-reveal style="--i:1"><img src="./assets/img/app-home.webp" width="900" height="1957" alt="RESAVO Startseite mit dem geschätzten Gesamtwert und der Liste „Verkaufe das zuerst“" loading="lazy"></div>
-</section>
-
-<section class="modes" aria-labelledby="modes-t">
-  <div class="modes-pic"><img src="./assets/img/technics.webp" width="2048" height="1536" alt="Technics Plattenspieler mit aufgelegter Schallplatte" loading="lazy" data-drift></div>
-  <div class="modes-text">
-    <h2 id="modes-t" data-reveal>Schnell weg oder mehr dafür</h2>
-    <p class="modes-intro" data-reveal style="--i:1">Für jeden Gegenstand schreibt RESAVO drei Anzeigen mit drei Preisen. Hier am Beispiel eines Technics SL-1200.</p>
-    <dl class="trio">
-      <div data-reveal><dt>Schnell</dt><dd>480 €</dd></div>
-      <div data-reveal style="--i:1"><dt>Ausgewogen</dt><dd>600 €</dd></div>
-      <div data-reveal style="--i:2"><dt>Max Preis</dt><dd>720 €</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="places" aria-labelledby="places-t">
-  <div class="run" aria-hidden="true"><div class="run-track">
-    <span>Kleinanzeigen</span><i></i><span>willhaben</span><i></i><span>eBay</span><i></i><span>Vinted</span><i></i><span>Ricardo</span><i></i><span>Facebook Marketplace</span><i></i>
-    <span>Kleinanzeigen</span><i></i><span>willhaben</span><i></i><span>eBay</span><i></i><span>Vinted</span><i></i><span>Ricardo</span><i></i><span>Facebook Marketplace</span><i></i>
-  </div></div>
-  <div class="places-text">
-    <h2 id="places-t" data-reveal>Verkauft wird, wo du willst</h2>
-    <p data-reveal style="--i:1">RESAVO schlägt dir passende Plattformen vor. Du kopierst Titel und Text und stellst die Anzeige selbst ein. In deinem Namen veröffentlicht die App nichts, und vom Verkauf behält sie nichts ein.</p>
+  <div class="room-pic" id="room-pic">
+    <div class="room-pan" id="room-pan">
+      <div class="room-img">
+        <img src="./assets/img/raum.webp" width="2200" height="1467" alt="Heller Wohnraum mit Esstisch, Kinderstühlen, Spielzeug und Pflanzen" loading="lazy">
+        <button type="button" class="mk" style="--l:33.6%;--t:60.4%;--mw:14.4%;--mh:29.4%;--i:0" data-name="Tripp Trapp Hochstuhl" data-meta="Stokke · Sehr gut" data-value="50 bis 90 €" data-basis="85 % sicher erkannt&nbsp;· 40 Angebote" aria-label="Tripp Trapp Hochstuhl, Wert ansehen" aria-expanded="false"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24V0H24M76 0H100V24M100 76V100H76M24 100H0V76"/></svg></button>
+        <button type="button" class="mk" style="--l:62.6%;--t:61%;--mw:12.8%;--mh:30.8%;--i:1" data-name="Tripp Trapp in Grün" data-meta="Stokke · Gut" data-value="55 bis 90 €" data-basis="75 % sicher erkannt&nbsp;· 25 Angebote" aria-label="Tripp Trapp in Grün, Wert ansehen" aria-expanded="false"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24V0H24M76 0H100V24M100 76V100H76M24 100H0V76"/></svg></button>
+        <button type="button" class="mk" style="--l:49.2%;--t:59.6%;--mw:12.6%;--mh:11.2%;--i:2" data-name="Esstisch" data-meta="Möbel · Wie neu" data-value="70 bis 150 €" data-basis="75 % sicher erkannt&nbsp;· 20 Angebote" aria-label="Esstisch, Wert ansehen" aria-expanded="false"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24V0H24M76 0H100V24M100 76V100H76M24 100H0V76"/></svg></button>
+        <button type="button" class="mk" style="--l:75.1%;--t:65.2%;--mw:6.8%;--mh:13.2%;--i:4" data-name="Nachttisch in Betonoptik" data-meta="Möbel · Gut" data-value="20 bis 40 €" data-basis="75 % sicher erkannt&nbsp;· 18 Angebote" aria-label="Nachttisch in Betonoptik, Wert ansehen" aria-expanded="false"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24V0H24M76 0H100V24M100 76V100H76M24 100H0V76"/></svg></button>
+        <button type="button" class="mk" style="--l:82%;--t:39%;--mw:11.6%;--mh:25%;--i:5" data-name="Ziergras im Keramiktopf" data-meta="Haushalt · Gut" data-value="8 bis 25 €" data-basis="75 % sicher erkannt&nbsp;· 8 Angebote" aria-label="Ziergras im Keramiktopf, Wert ansehen" aria-expanded="false"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24V0H24M76 0H100V24M100 76V100H76M24 100H0V76"/></svg></button>
+      </div>
+    </div>
+    <div class="pop" id="pop" role="status" hidden>
+      <button type="button" class="pop-x" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
+      <div class="pop-pic" aria-hidden="true"></div>
+      <p class="pop-name"></p>
+      <p class="pop-meta"></p>
+      <p class="pop-label">Geschätzter Wert</p>
+      <p class="pop-value"></p>
+      <p class="pop-basis"></p>
+    </div>
   </div>
 </section>
 
-<section class="trust" id="daten" aria-labelledby="trust-t">
-  <div class="trust-head">
-    <h2 id="trust-t" data-reveal>Über deine Daten entscheidest du</h2>
-    <p data-reveal style="--i:1">Alles Weitere steht in der <a href="./privacy.html">Datenschutzerklärung</a>, auf Deutsch und auf <a href="./privacy-english.html">Englisch</a>.</p>
+<section class="facts wrap" id="daten" aria-labelledby="facts-t">
+  <h2 id="facts-t" data-in>Es bleibt deine Sache.</h2>
+  <div class="tiles">
+    <article class="tile wide" data-in>
+      <h3>Verkauft wird, wo du willst.</h3>
+      <p>RESAVO schlägt passende Plattformen vor. Eingestellt wird von dir, nie in deinem Namen.</p>
+      <ul class="sites">
+        <li><b>willhaben</b><span>Österreich</span></li>
+        <li><b>Kleinanzeigen</b><span>Deutschland</span></li>
+        <li><b>Ricardo</b><span>Schweiz</span></li>
+        <li><b>eBay</b><span>Technik und Sammlerstücke</span></li>
+        <li><b>Vinted</b><span>Kleidung und Kindersachen</span></li>
+        <li><b>Facebook</b><span>Marketplace in der Nähe</span></li>
+      </ul>
+    </article>
+    <article class="tile green" data-in style="--i:1">
+      <p class="tile-n">0 %</p>
+      <h3>Provision</h3>
+      <p>Was du beim Verkauf bekommst, behältst du ganz.</p>
+    </article>
+    <article class="tile" data-in>
+      <h3>Fotos nur mit deinem OK.</h3>
+      <p>Zum Erkennen und Schätzen gehen sie an einen KI-Dienst, aber erst, wenn du zugestimmt hast.</p>
+    </article>
+    <article class="tile" data-in style="--i:1">
+      <h3>Kein Werbe-Tracking.</h3>
+      <p>Deine Daten werden nicht für Werbung weitergegeben. Die App fragt auch nicht nach deinem Standort.</p>
+    </article>
+    <article class="tile" data-in style="--i:2">
+      <h3>Konto ist freiwillig.</h3>
+      <p>Mit Konto sind deine Sachen gesichert. Löschen kannst du es direkt in der App.</p>
+    </article>
   </div>
-  <dl class="trust-rows">
-    <div data-reveal><dt>Fotos</dt><dd>Sie gehen zum Erkennen und Schätzen an einen KI-Dienst. Das passiert erst, wenn du zugestimmt hast.</dd></div>
-    <div data-reveal><dt>Werbung</dt><dd>Es gibt kein Werbe-Tracking, und deine Daten werden nicht für Werbung weitergegeben.</dd></div>
-    <div data-reveal><dt>Konto</dt><dd>Du kannst RESAVO ohne Anmeldung nutzen. Mit Konto sind deine Sachen gesichert und auf mehreren Geräten da.</dd></div>
-    <div data-reveal><dt>Löschen</dt><dd>Dein Konto löschst du direkt in der App. Zustimmungen widerrufst du im Profil unter „Datenschutz“.</dd></div>
-  </dl>
+  <p class="fine">Alles im Detail: <a href="./privacy.html">Datenschutzerklärung</a>, <a href="./privacy-english.html" lang="en">Privacy policy</a>.</p>
 </section>
 
 <section class="price" id="preise" aria-labelledby="price-t">
-  <div class="plan free">
-    <h2 id="price-t" data-reveal>Der erste Scan ist gratis</h2>
-    <p data-reveal style="--i:1">Probier RESAVO mit etwas aus, das gerade herumsteht. Du bekommst eine erste, grobe Schätzung, ohne Konto und ohne Zahlungsdaten.</p>
-    <p class="big" data-reveal style="--i:2">0 €</p>
-  </div>
-  <div class="plan paid">
-    <h2 data-reveal>Danach zahlst du pro Gegenstand</h2>
-    <p data-reveal style="--i:1">Ein Token reicht für einen Gegenstand: genau erkannt, mit Vergleichsangeboten bewertet und mit drei Anzeigentexten. Tokens kaufst du einmalig. Sie verfallen nicht.</p>
-    <dl class="packs">
-      <div data-reveal><dt>10 Tokens</dt><dd>4,99 €</dd></div>
-      <div data-reveal style="--i:1"><dt>25 Tokens</dt><dd>9,99 €</dd></div>
-      <div data-reveal style="--i:2"><dt>50 Tokens</dt><dd>17,99 €</dd></div>
-    </dl>
-    <p class="small">Preise im österreichischen App Store. In anderen Ländern können sie abweichen.</p>
+  <div class="wrap">
+    <h2 id="price-t" data-in>Der erste Scan ist gratis.</h2>
+    <p class="sub" data-in style="--i:1">Danach kostet jeder Gegenstand einen Token. Du kaufst sie einmalig, sie verfallen nicht, und es gibt kein Abo.</p>
+    <ul class="packs">
+      <li data-in><b>10</b><span>Tokens</span><em>4,99 €</em></li>
+      <li data-in style="--i:1"><b>25</b><span>Tokens</span><em>9,99 €</em></li>
+      <li data-in style="--i:2"><b>50</b><span>Tokens</span><em>17,99 €</em></li>
+    </ul>
+    <p class="fine">Der Gratis-Scan gibt eine grobe Schätzung. Mit Token kommen Vergleichsangebote und drei Anzeigentexte dazu. Preise im österreichischen App Store, in anderen Ländern können sie abweichen.</p>
   </div>
 </section>
 
-<section class="faq" id="fragen" aria-labelledby="faq-t">
-  <h2 id="faq-t" data-reveal>Häufige Fragen</h2>
+<section class="faq wrap" id="fragen" aria-labelledby="faq-t">
+  <h2 id="faq-t" data-in>Fragen und Antworten.</h2>
   <div class="qa">
-    <div data-reveal><h3>Wie genau ist die Schätzung?</h3><p>Sie ist ein unverbindlicher Richtwert. Mit Token sucht RESAVO nach vergleichbaren Angeboten und zeigt dir, auf wie vielen der Wert beruht. Was am Ende jemand zahlt, hängt auch von Zustand, Ort und Zeitpunkt ab.</p></div>
-    <div data-reveal><h3>Was, wenn etwas falsch erkannt wird?</h3><p>Du siehst vor dem Speichern, was RESAVO erkannt hat, und kannst die Angaben korrigieren. Mehrere Fotos und ein lesbares Etikett helfen.</p></div>
-    <div data-reveal><h3>Welche Dinge kann ich scannen?</h3><p>Elektronik, Kleidung, Möbel, Werkzeug, Haushaltsgeräte, Sportsachen, Sammlerstücke und Kindersachen.</p></div>
-    <div data-reveal><h3>Muss ich ein Abo abschließen?</h3><p>Nein. Es gibt keines. Du kaufst Tokens, wenn du sie brauchst, und nichts verlängert sich von selbst.</p></div>
-    <div data-reveal><h3>Auf welchen Geräten läuft RESAVO?</h3><p>Auf dem iPhone ab iOS 17. Du musst mindestens 16 Jahre alt sein.</p></div>
+    <details><summary>Wie genau ist die Schätzung?</summary><p>Sie ist ein unverbindlicher Richtwert. Mit Token sucht RESAVO nach vergleichbaren Angeboten und zeigt dir, auf wie vielen der Wert beruht. Was am Ende jemand zahlt, hängt auch von Zustand, Ort und Zeitpunkt ab.</p></details>
+    <details><summary>Was, wenn etwas falsch erkannt wird?</summary><p>Du siehst vor dem Speichern, was RESAVO erkannt hat, und kannst die Angaben korrigieren. Mehrere Fotos und ein lesbares Etikett helfen.</p></details>
+    <details><summary>Welche Dinge kann ich scannen?</summary><p>Elektronik, Kleidung, Möbel, Werkzeug, Haushaltsgeräte, Sportsachen, Sammlerstücke und Kindersachen.</p></details>
+    <details><summary>Muss ich ein Abo abschließen?</summary><p>Nein. Es gibt keines. Du kaufst Tokens, wenn du sie brauchst, und nichts verlängert sich von selbst.</p></details>
+    <details><summary>Auf welchen Geräten läuft RESAVO?</summary><p>Auf dem iPhone ab iOS 17. Du musst mindestens 16 Jahre alt sein.</p></details>
   </div>
 </section>
 
 <section class="end" aria-labelledby="end-t">
-  <img class="end-pic" src="./assets/img/koffer.webp" width="1400" height="1866" alt="Gestapelte alte Lederkoffer" loading="lazy">
-  <div class="end-card" data-reveal>
-    <h2 id="end-t">Fang mit einem Ding an</h2>
-    <p>Such dir etwas aus, das seit Monaten niemand benutzt hat. Der erste Scan kostet nichts.</p>
-    <a class="badge" href="https://apps.apple.com/at/app/resavo/id6816237729"><img src="./assets/img/appstore.svg" width="180" height="60" alt="Laden im App Store" loading="lazy"></a>
-  </div>
+  <img class="end-icon" src="./assets/img/icon.svg" width="128" height="128" alt="" data-in>
+  <h2 id="end-t" data-in style="--i:1">Fang mit einem Ding an.</h2>
+  <a class="badge" data-in style="--i:2" href="https://apps.apple.com/at/app/resavo/id6816237729"><img src="./assets/img/appstore.svg" width="180" height="60" alt="Laden im App Store"></a>
 </section>
 </main>
 
 <footer>
-  <div class="foot">
-    <p>RESAVO ist eine App von Maximilian Mayr aus Österreich.</p>
-    <ul class="links">
-      <li><a href="./privacy.html">Datenschutz</a></li>
-      <li><a href="./terms.html">Nutzungsbedingungen</a></li>
-      <li><a href="./support.html">Support</a></li>
-    </ul>
-    <ul class="links" lang="en">
-      <li><a href="./privacy-english.html">Privacy policy</a></li>
-      <li><a href="./terms-english.html">Terms of use</a></li>
-    </ul>
-    <details class="credits">
-      <summary>Bildnachweise</summary>
-      <p>Bilder teils zugeschnitten. KitchenAid: <a href="https://commons.wikimedia.org/wiki/File:Red_KitchenAid_Artisan.jpg">BenFrantzDale</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Technics SL-1200: <a href="https://commons.wikimedia.org/wiki/File:Technics_SL-1200MK2_turntable.jpg">Adrian DuMay</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Makita: <a href="https://commons.wikimedia.org/wiki/File:Makita_LXT_drill.jpg">Santeri Viinamäki</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Walkman: <a href="https://commons.wikimedia.org/wiki/File:Sony_Walkman_WM-EX116_cassette_player.jpg">Lankyrider</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Thermomix: <a href="https://commons.wikimedia.org/wiki/File:Thermomix_2014.jpg">Jan Hagelskamp1</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Übrige Fotos: Pexels.</p>
-    </details>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <p class="foot-mark"><img src="./assets/img/icon.svg" width="44" height="44" alt="">RESAVO</p>
+        <p class="claim">Was bei dir herumsteht, sucht gerade jemand.</p>
+      </div>
+      <div class="qr">
+        <img src="./assets/img/qr.svg" width="104" height="104" alt="QR-Code zur RESAVO-Seite im App Store" loading="lazy">
+        <p>Mit dem iPhone scannen und laden</p>
+      </div>
+    </div>
+    <div class="foot-cols">
+      <div><h2>App</h2><ul>
+        <li><a href="#ablauf">So geht’s</a></li>
+        <li><a href="#werte">Beispiele</a></li>
+        <li><a href="#preise">Preise</a></li>
+        <li><a href="https://apps.apple.com/at/app/resavo/id6816237729">Im App Store ansehen</a></li>
+      </ul></div>
+      <div><h2>Hilfe</h2><ul>
+        <li><a href="#fragen">Häufige Fragen</a></li>
+        <li><a href="./support.html">Support und Kontakt</a></li>
+      </ul></div>
+      <div><h2>Rechtliches</h2><ul>
+        <li><a href="./privacy.html">Datenschutz</a></li>
+        <li><a href="./terms.html">Nutzungsbedingungen</a></li>
+      </ul></div>
+      <div lang="en"><h2>English</h2><ul>
+        <li><a href="./privacy-english.html">Privacy policy</a></li>
+        <li><a href="./terms-english.html">Terms of use</a></li>
+      </ul></div>
+    </div>
+    <p class="foot-end"><span>© 2026 Maximilian Mayr</span><span>Entwickelt in Österreich</span></p>
   </div>
-  <p class="wordmark" aria-hidden="true">RESAVO</p>
-  <p class="legal">© 2026 Maximilian Mayr. Schätzungen und Texte erstellt eine KI, sie sind unverbindlich. Genannte Marken gehören ihren Inhabern, es besteht keine Partnerschaft. App Store ist eine Marke von Apple Inc.</p>
 </footer>
 </body>
 </html>
