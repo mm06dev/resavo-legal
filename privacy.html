@@ -101,7 +101,7 @@
   </header>
 
   <h1 id="top">Datenschutzerklärung für RESAVO</h1>
-  <div class="stand">Stand: 31.12.2026</div>
+  <div class="stand">Stand: 01.01.2027</div>
   <p class="lede">Diese Datenschutzerklärung gilt für die App <strong>RESAVO</strong> (iOS und Android) und erklärt, welche personenbezogenen Daten wir verarbeiten, wozu, auf welcher Rechtsgrundlage und welche Rechte du hast. Sie gilt für beide App-Stores gleichermaßen.</p>
 
   <div class="toc">
@@ -178,6 +178,7 @@
     <h3>3.6 Token-Käufe und Token-Guthaben</h3>
     <p>Für den Kauf von Tokens nutzen wir <strong>RevenueCat</strong> als Vermittler zwischen App und App Store/Play Store. Dorthin übermittelt werden Kaufstatus, Produkt-Kennung, dein Token-Guthaben und eine pseudonyme Nutzer-Kennung (bzw. deine Konto-Kennung, wenn du angemeldet bist), damit dein Guthaben erhalten bleibt und – mit Konto – auf deinen Geräten verfügbar ist. Zahlungsdaten (z. B. Kartennummern) laufen ausschließlich über Apple/Google und erreichen uns nie.</p>
     <p>Damit ein Token nicht doppelt abgebucht wird, speichert unser Server (Cloudflare) zu dieser pseudonymen Kennung, für welchen Gegenstand ein Token eingelöst wurde, wie viele Anzeigentexte dafür schon erstellt wurden und ob der kostenlose erste Scan bzw. das Geschenk-Token genutzt wurde. Ergebnisse der Wertschätzung speichern wir außerdem ohne Personenbezug (nur Gegenstand, Kategorie, Zustand) bis zu 7 Tage zwischen, damit derselbe Gegenstand nicht erneut recherchiert werden muss.</p>
+    <p>Damit kostenlose Scans nicht massenhaft von gefälschten Programmen abgerufen werden, lassen wir ab Version 1.2.0 auf dem iPhone mit dem Apple-Dienst „App Attest“ bestätigen, dass die Anfrage von der echten RESAVO-App kommt. Dein iPhone erzeugt dafür einen zufälligen Schlüssel, Apple bestätigt ihn, und unser Server (Cloudflare) speichert den öffentlichen Teil samt Schlüssel-Kennung, einem Zähler und der Information, ob der kostenlose Scan bzw. das Geschenk-Token damit schon genutzt wurde. Name, E-Mail-Adresse oder Gerätenummer sind darin nicht enthalten.</p>
 
     <h3>3.7 Was wir nicht tun</h3>
     <p>Wir setzen <strong>keine Werbe-Tracking-Dienste</strong> ein und geben keine Daten zu Werbezwecken weiter. Die Nutzungsanalyse (siehe 3.5c) ist rein produktbezogen, opt-in und nicht mit Werbenetzwerken verknüpft. Die App erfasst keinen Standort und verwendet keine Kontakte.</p>
@@ -233,6 +234,7 @@
       <li><strong>Fehlerberichte:</strong> werden bei Sentry für die im Projekt eingestellte Dauer gespeichert (in der Regel einige Monate).</li>
       <li><strong>Ratenbegrenzung:</strong> IP-Adressen werden nur für die Dauer des Zeitfensters (ca. eine Minute) verarbeitet.</li>
       <li><strong>Kaufdaten und Token-Guthaben (RevenueCat):</strong> werden gespeichert, solange Guthaben bzw. dein Konto besteht, sowie darüber hinaus zur Nachvollziehbarkeit von Käufen.</li>
+      <li><strong>App-Nachweis (Cloudflare):</strong> Schlüssel-Kennung, öffentlicher Schlüssel und Zähler werden 12 Monate nach der letzten Nutzung gelöscht. Der Vermerk, dass der kostenlose Scan bzw. das Geschenk-Token genutzt wurde, bleibt bestehen, damit beides nur einmal vergeben wird.</li>
       <li><strong>Token-Verbrauch (Cloudflare):</strong> Einträge zu eingelösten Tokens werden gespeichert, solange der Gegenstand Anzeigentexte erhalten kann, längstens 12 Monate nach der letzten Nutzung; zwischengespeicherte Wertschätzungen ohne Personenbezug höchstens 7 Tage.</li>
       <li><strong>Nutzungsanalyse (PostHog):</strong> wird gespeichert, bis du die Zustimmung widerrufst, längstens aber 12 Monate.</li>
     </ul>

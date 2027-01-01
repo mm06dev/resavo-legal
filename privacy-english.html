@@ -101,7 +101,7 @@
   </header>
 
   <h1 id="top">Privacy Policy for RESAVO</h1>
-  <div class="stand">Last updated: December 31, 2026</div>
+  <div class="stand">Last updated: January 1, 2027</div>
   <p class="lede">This privacy policy applies to the <strong>RESAVO</strong> app (iOS and Android) and explains which personal data we process, for what purpose, on what legal basis, and what rights you have. It applies equally to both app stores.</p>
 
   <div class="toc">
@@ -178,6 +178,7 @@
     <h3>3.6 Token purchases and token balance</h3>
     <p>To sell tokens, we use <strong>RevenueCat</strong> as an intermediary between the app and the App Store/Play Store. Purchase status, product identifier, your token balance and a pseudonymous user identifier (or your account identifier, if you are signed in) are transmitted there so that your balance is kept and, with an account, available on all your devices. Payment data (e.g. card numbers) is handled exclusively by Apple/Google and never reaches us.</p>
     <p>So that a token is never charged twice, our server (Cloudflare) stores for this pseudonymous identifier which item a token was spent on, how many listing texts have been created for it, and whether the free first scan and the gift token have been used. We also cache valuation results without any personal reference (item, category and condition only) for up to 7 days so the same item does not have to be researched again.</p>
+    <p>To keep fake programs from requesting free scans in bulk, from version 1.2.0 we use Apple’s “App Attest” service on iPhone to confirm that a request comes from the genuine RESAVO app. Your iPhone creates a random key for this, Apple confirms it, and our server (Cloudflare) stores the public part together with the key identifier, a counter and whether the free scan or the gift token has already been used with it. It contains no name, email address or device number.</p>
 
     <h3>3.7 What we don't do</h3>
     <p>We do not use <strong>advertising tracking services</strong> and do not share data for advertising purposes. The product analytics described in 3.5c is purely product-related, opt-in, and not linked to advertising networks. The app does not collect location data and does not use contacts.</p>
@@ -233,6 +234,7 @@
       <li><strong>Error reports:</strong> stored at Sentry for the retention period set in the project (typically a few months).</li>
       <li><strong>Rate limiting:</strong> IP addresses are processed only for the duration of the time window (about one minute).</li>
       <li><strong>Purchase data and token balance (RevenueCat):</strong> stored for as long as a balance or your account exists, and beyond that for purchase record-keeping.</li>
+      <li><strong>App proof (Cloudflare):</strong> key identifier, public key and counter are deleted 12 months after last use. The note that the free scan or the gift token has been used is kept, so that each is only given once.</li>
       <li><strong>Token usage (Cloudflare):</strong> records of spent tokens are kept for as long as the item can receive listing texts, at most 12 months after last use; cached valuations without personal reference for at most 7 days.</li>
       <li><strong>Product analytics (PostHog):</strong> stored until you withdraw consent, and for no longer than 12 months.</li>
     </ul>
