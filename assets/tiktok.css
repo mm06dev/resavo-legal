@@ -1,0 +1,16 @@
+/* resavo.app/tiktok: alles auf einem Handy-Bildschirm, ein Knopf */
+body{min-height:100svh;display:grid}
+main{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:clamp(12px,2.6svh,28px);width:100%;max-width:480px;margin:auto;min-height:min(100svh,820px);padding:max(20px,env(safe-area-inset-top)) 22px max(20px,env(safe-area-inset-bottom));text-align:center}
+.mark{margin:0}
+h1{font-size:clamp(2.5rem,min(12.4vw,8.4svh),3.75rem)}
+figure{margin:0;width:100%}
+figure img{width:100%;max-height:30svh;object-fit:contain}
+figcaption{margin-top:clamp(14px,3svh,28px)}
+figcaption b{display:block;font-size:clamp(2.25rem,min(11vw,7svh),3.25rem);line-height:1;letter-spacing:-.045em;font-weight:600;color:var(--green)}
+figcaption span{display:block;margin-top:8px;font-size:.9375rem;color:var(--soft)}
+.go{width:100%}
+.laden{display:block;background:var(--green);color:#fff;text-decoration:none;font-size:1.1875rem;font-weight:600;padding:17px 20px;border-radius:99px;transition:transform .16s var(--out)}
+.laden:active{transform:scale(.97)}
+.go p{margin-top:12px;font-weight:500;text-wrap:balance}
+.go .fine{font-weight:400}
+.fine a{display:inline-block;padding:6px 4px}
