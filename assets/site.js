@@ -218,21 +218,6 @@ new IntersectionObserver(([e], o) => {
   requestAnimationFrame(ride);
 }, { threshold: 0.5 }).observe(room);
 
-/* Menü am Handy */
-const root = document.documentElement;
-const burger = $('.burger');
-const links = [...document.querySelectorAll('#menu a')];
-links.forEach((a, i) => a.style.setProperty('--n', i));
-const menu = (on) => {
-  root.classList.toggle('menu', on);
-  burger.setAttribute('aria-expanded', String(on));
-  burger.setAttribute('aria-label', on ? 'Menü schließen' : 'Menü');
-};
-burger.addEventListener('click', () => menu(!root.classList.contains('menu')));
-links.forEach((a) => a.addEventListener('click', () => menu(false)));
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu')) { menu(false); burger.focus(); } });
-narrow.addEventListener('change', () => menu(false));
-
 /* Kartenstapel am Handy: die verdeckte Karte tritt etwas zurück */
 const cards = [...document.querySelectorAll('.how .card')];
 function stack() {
