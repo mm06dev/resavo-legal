@@ -381,3 +381,10 @@ footer{background:var(--night);color:#a1a6a2;padding-block:clamp(48px,7vw,84px) 
   .mode-pic{width:min(100vw,38svh*1.83)}
 }
 @media (max-width:350px){.nav-in{padding-inline:16px;gap:6px}.mark{gap:7px;font-size:1rem}.pill{padding-inline:12px;font-size:.75rem}}
+
+/* Profile: am Computer eine eigene Spalte, am Handy der Knopf unter dem Satz */
+.foot-folgen a{display:inline-flex;align-items:center;gap:8px}
+.foot-folgen img{opacity:.66;transition:opacity .15s}
+@media (min-width:901px){.social{display:none}.foot-cols{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:900px){.foot-folgen{display:none}}
+@media (hover:hover) and (pointer:fine){.foot-folgen a:hover img{opacity:1}}
